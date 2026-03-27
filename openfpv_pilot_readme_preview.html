@@ -1,0 +1,586 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sky:#0b1120;
+  --surf:#111827;
+  --surf2:#1a2338;
+  --border:#1f2d45;
+  --border2:#2d3f5f;
+  --orange:#f97316;
+  --cyan:#22d3ee;
+  --violet:#818cf8;
+  --green:#34d399;
+  --rose:#fb7185;
+  --yellow:#fbbf24;
+  --text:#e2e8f0;
+  --muted:#64748b;
+  --dim:#94a3b8;
+}
+body{background:var(--sky);color:var(--text);font-family:'Nunito',sans-serif;font-size:14px;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 72px}
+
+/* ── HERO ── */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--surf);
+  border:1px solid var(--border);
+  border-top:3px solid var(--orange);
+  border-radius:14px;
+  padding:40px 36px 32px;
+  margin-bottom:36px;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 85% -10%,rgba(249,115,22,.13) 0%,transparent 55%),
+    radial-gradient(ellipse at -5% 110%,rgba(34,211,238,.08) 0%,transparent 50%),
+    radial-gradient(ellipse at 50% 50%,rgba(129,140,248,.04) 0%,transparent 70%);
+}
+.hero-row{display:flex;align-items:center;gap:20px;margin-bottom:14px}
+.drone-badge{
+  width:64px;height:64px;flex-shrink:0;
+  background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+}
+.hero h1{
+  font-family:'Oxanium',monospace;font-size:30px;font-weight:800;
+  color:#fff;letter-spacing:-0.5px;line-height:1.1;margin-bottom:5px;
+}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero-sub{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--muted);letter-spacing:.5px}
+.hero-desc{font-size:14.5px;color:var(--dim);max-width:720px;line-height:1.8;margin-bottom:22px}
+.hero-desc strong{color:var(--cyan)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 11px;border-radius:5px;
+  font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;
+  letter-spacing:.4px;border:1px solid;
+}
+.b-o{background:rgba(249,115,22,.1);border-color:rgba(249,115,22,.3);color:var(--orange)}
+.b-c{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.22);color:var(--cyan)}
+.b-v{background:rgba(129,140,248,.08);border-color:rgba(129,140,248,.22);color:var(--violet)}
+.b-g{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.22);color:var(--green)}
+.b-r{background:rgba(251,113,133,.08);border-color:rgba(251,113,133,.22);color:var(--rose)}
+.dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* ── SECTION HEADER ── */
+.sec{margin-bottom:28px}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sec-icon{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.si-o{background:rgba(249,115,22,.12)}
+.si-c{background:rgba(34,211,238,.1)}
+.si-v{background:rgba(129,140,248,.1)}
+.si-g{background:rgba(52,211,153,.1)}
+.si-r{background:rgba(251,113,133,.1)}
+.si-y{background:rgba(251,191,36,.1)}
+.sec-head h2{font-family:'Oxanium',monospace;font-size:16px;font-weight:700;color:#fff;letter-spacing:.3px}
+.sec-desc{font-size:13.5px;color:var(--dim);margin-bottom:14px;line-height:1.75}
+
+/* ── CALLOUT ── */
+.callout{
+  background:rgba(34,211,238,.05);border:1px solid rgba(34,211,238,.15);
+  border-left:3px solid var(--cyan);border-radius:8px;
+  padding:13px 16px;margin-bottom:16px;font-size:13px;color:#a5f3fc;line-height:1.7;
+}
+.callout strong{color:var(--cyan)}
+
+/* ── LEVEL TRACK ── */
+.level-track{display:flex;flex-direction:column;gap:0}
+.level-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 14px;border:1px solid var(--border);
+  background:var(--surf);border-radius:0;
+  border-bottom:none;transition:background .15s;
+}
+.level-item:first-child{border-radius:8px 8px 0 0}
+.level-item:last-child{border-radius:0 0 8px 8px;border-bottom:1px solid var(--border)}
+.level-item:hover{background:var(--surf2)}
+.lv-num{
+  font-family:'DM Mono',monospace;font-size:10px;font-weight:500;
+  padding:2px 6px;border-radius:4px;background:rgba(249,115,22,.12);
+  border:1px solid rgba(249,115,22,.25);color:var(--orange);flex-shrink:0;margin-top:3px;
+}
+.lv-text{font-size:13px;color:var(--dim)}
+.lv-text strong{color:var(--text);font-weight:600}
+
+/* ── DRONE TYPE CARDS ── */
+.medium-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:4px}
+.medium-card{
+  background:var(--surf);border:1px solid var(--border);border-radius:10px;
+  padding:16px 16px 14px;transition:border-color .2s,background .2s;
+}
+.medium-card:hover{background:var(--surf2);border-color:var(--border2)}
+.mc-header{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.mc-icon{font-size:20px;line-height:1}
+.mc-title{font-family:'Oxanium',monospace;font-size:14px;font-weight:700;color:#fff}
+.mc-subtitle{font-size:11px;color:var(--muted)}
+.mc-list{list-style:none;font-size:12.5px;color:var(--dim)}
+.mc-list li{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:baseline;gap:6px}
+.mc-list li:last-child{border-bottom:none}
+.mc-list li::before{content:'›';color:var(--orange);font-weight:700;flex-shrink:0}
+
+/* ── PARTS TABLE ── */
+.parts-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:4px}
+.parts-table th{
+  text-align:left;padding:8px 12px;
+  background:var(--surf2);border:1px solid var(--border);
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);
+  font-weight:500;letter-spacing:.5px;
+}
+.parts-table td{padding:9px 12px;border:1px solid var(--border);background:var(--surf);color:var(--dim);vertical-align:top}
+.parts-table td:first-child{color:var(--cyan);font-family:'DM Mono',monospace;font-size:12px;font-weight:500;white-space:nowrap}
+.parts-table tr:hover td{background:var(--surf2)}
+
+/* ── BUILD STEPS ── */
+.build-steps{display:flex;flex-direction:column;gap:10px}
+.build-step{
+  display:flex;gap:14px;background:var(--surf);border:1px solid var(--border);
+  border-radius:9px;padding:14px 16px;transition:border-color .2s;
+}
+.build-step:hover{border-color:var(--border2)}
+.bs-num{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.28);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--orange);
+}
+.bs-body h4{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:4px}
+.bs-body p{font-size:12.5px;color:var(--dim);line-height:1.6}
+.bs-body code{font-family:'DM Mono',monospace;font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;color:var(--cyan)}
+
+/* ── CODE/TREE BLOCK ── */
+.tree{
+  background:#070c14;border:1px solid var(--border);border-left:3px solid var(--violet);
+  border-radius:9px;padding:18px 20px;
+  font-family:'DM Mono',monospace;font-size:12px;line-height:2;
+  overflow-x:auto;margin-bottom:4px;
+}
+.t-dir{color:var(--cyan);font-weight:600}
+.t-sub{color:var(--violet)}
+.t-file{color:#64748b}
+.t-mark{color:#1e2d45}
+.t-note{color:var(--muted);font-style:italic}
+.t-kw{color:var(--orange)}
+
+/* ── WARNING ── */
+.warning{
+  background:rgba(251,113,133,.06);border:1px solid rgba(251,113,133,.18);
+  border-left:3px solid var(--rose);border-radius:8px;padding:16px 18px;
+}
+.warning p{font-size:13.5px;color:#fda4af;line-height:1.75}
+.warning strong{color:var(--rose)}
+.warn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.warn-item{
+  display:flex;gap:8px;align-items:flex-start;
+  background:rgba(251,113,133,.04);border:1px solid rgba(251,113,133,.1);
+  border-radius:6px;padding:9px 11px;font-size:12px;color:#fda4af;
+}
+
+/* ── MODE TABLE ── */
+.mode-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.mode-table th{background:var(--surf2);border:1px solid var(--border);padding:8px 11px;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--muted);font-weight:500;text-align:left;letter-spacing:.4px}
+.mode-table td{border:1px solid var(--border);padding:9px 11px;background:var(--surf);color:var(--dim)}
+.mode-table td:first-child{color:#fff;font-weight:600}
+.mode-table tr:hover td{background:var(--surf2)}
+.yes{color:var(--green)}
+.no{color:var(--muted)}
+
+/* ── METRIC TABLE ── */
+.metric-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.metric-table th{background:var(--surf2);border:1px solid var(--border);padding:8px 12px;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:.4px}
+.metric-table td{border:1px solid var(--border);padding:9px 12px;background:var(--surf);color:var(--dim);vertical-align:top}
+.metric-table td:first-child{color:var(--yellow);font-family:'DM Mono',monospace;font-size:11.5px;white-space:nowrap}
+.metric-table tr:hover td{background:var(--surf2)}
+
+/* ── ROADMAP ── */
+.roadmap{display:flex;flex-direction:column;gap:8px}
+.rm-item{
+  display:flex;align-items:center;gap:12px;
+  background:var(--surf);border:1px solid var(--border);border-radius:8px;
+  padding:11px 14px;font-size:13px;transition:border-color .15s;
+}
+.rm-item:hover{border-color:var(--border2)}
+.rm-check{
+  width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border2);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+}
+.rm-item span{color:var(--dim)}
+.rm-item strong{color:var(--text)}
+
+/* ── VENDOR ── */
+.vendor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.vendor-card{
+  background:var(--surf);border:1px solid var(--border);border-radius:8px;
+  padding:13px 14px;transition:border-color .2s;
+}
+.vendor-card:hover{border-color:var(--border2)}
+.vendor-card h4{font-size:12px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase}
+.vendor-card ul{list-style:none;font-size:12.5px}
+.vendor-card ul li{color:var(--dim);padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:baseline;gap:5px}
+.vendor-card ul li:last-child{border-bottom:none}
+.vendor-card ul li::before{content:'—';color:var(--border2);font-size:10px;flex-shrink:0}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--border);padding-top:24px;margin-top:40px;text-align:center}
+.footer p{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.footer em{color:var(--cyan);font-style:normal}
+
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-row">
+      <div class="drone-badge">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+          <rect x="14" y="14" width="10" height="10" rx="2.5" fill="#f97316"/>
+          <line x1="14" y1="14" x2="5" y2="5" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+          <line x1="24" y1="14" x2="33" y2="5" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+          <line x1="14" y1="24" x2="5" y2="33" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+          <line x1="24" y1="24" x2="33" y2="33" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="5" cy="5" rx="4" ry="1.8" fill="none" stroke="#22d3ee" stroke-width="1.2" transform="rotate(-45 5 5)"/>
+          <ellipse cx="33" cy="5" rx="4" ry="1.8" fill="none" stroke="#22d3ee" stroke-width="1.2" transform="rotate(45 33 5)"/>
+          <ellipse cx="5" cy="33" rx="4" ry="1.8" fill="none" stroke="#22d3ee" stroke-width="1.2" transform="rotate(45 5 33)"/>
+          <ellipse cx="33" cy="33" rx="4" ry="1.8" fill="none" stroke="#22d3ee" stroke-width="1.2" transform="rotate(-45 33 33)"/>
+          <circle cx="19" cy="19" r="2" fill="#0b1120"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Open<em>FPV</em>_Pilot</h1>
+        <div class="hero-sub">// end-to-end · simulation → real world · all drone types</div>
+      </div>
+    </div>
+    <p class="hero-desc">
+      The world's most complete open-source drone education platform. From <strong>first sim hover → certified real-world pilot</strong> — covering every UAV class, every medium, and every skill from parts sourcing to precision agriculture missions.
+    </p>
+    <div class="badges">
+      <span class="badge b-o"><span class="dot"></span>Open Source</span>
+      <span class="badge b-c">Simulation → Real World</span>
+      <span class="badge b-v">Blender + Three.js</span>
+      <span class="badge b-g">All Drone Types</span>
+      <span class="badge b-r">Zero to Pilot</span>
+    </div>
+  </div>
+
+  <!-- SIMULATION TRACK -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-o">🎮</div>
+      <h2>Simulation Track</h2>
+    </div>
+    <div class="callout">
+      <strong>Start here if you've never flown.</strong> Real hardware is expensive. Crashes are free in a sim. Every level here maps 1:1 to a real-world skill checkpoint.
+    </div>
+    <div class="level-track">
+      <div class="level-item"><span class="lv-num">LV 0</span><span class="lv-text"><strong>Controller familiarization</strong> — modes, sticks, switches, ergonomics</span></div>
+      <div class="level-item"><span class="lv-num">LV 1</span><span class="lv-text"><strong>Hover stability</strong> — position hold ON → OFF progression</span></div>
+      <div class="level-item"><span class="lv-num">LV 2</span><span class="lv-text"><strong>Basic maneuvers</strong> — yaw, pitch, roll, altitude control</span></div>
+      <div class="level-item"><span class="lv-num">LV 3</span><span class="lv-text"><strong>Patterns</strong> — figure-8, orbits, precision box landings</span></div>
+      <div class="level-item"><span class="lv-num">LV 4</span><span class="lv-text"><strong>Manual / Acro</strong> — full rate mode, no stabilization</span></div>
+      <div class="level-item"><span class="lv-num">LV 5</span><span class="lv-text"><strong>FPV only</strong> — camera-only navigation, no line-of-sight</span></div>
+      <div class="level-item"><span class="lv-num">LV 6</span><span class="lv-text"><strong>Racing gates & obstacles</strong> — precision course navigation</span></div>
+      <div class="level-item"><span class="lv-num">LV 7</span><span class="lv-text"><strong>Long-range waypoint missions</strong> — autonomous mission simulation</span></div>
+      <div class="level-item"><span class="lv-num">LV 8</span><span class="lv-text"><strong>Emergency procedures</strong> — motor-out, failsafe, RTL, battery emergency</span></div>
+      <div class="level-item"><span class="lv-num">LV 9</span><span class="lv-text"><strong>Mapping missions</strong> — photogrammetry + NDVI mission planning</span></div>
+      <div class="level-item"><span class="lv-num">LV 10</span><span class="lv-text"><strong>Real-world certification readiness</strong> — DGCA / FAA Part 107 prep</span></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- DRONE TYPES -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-c">✈</div>
+      <h2>Drone Types & Mediums</h2>
+    </div>
+    <p class="sec-desc">Every class of unmanned vehicle across every operating environment — air, water, underground, and land.</p>
+    <div class="medium-grid">
+      <div class="medium-card">
+        <div class="mc-header"><span class="mc-icon">🚁</span><div><div class="mc-title">Aerial — FPV</div><div class="mc-subtitle">Racing, Freestyle, Cinematic</div></div></div>
+        <ul class="mc-list">
+          <li>1S Tiny Whoops (65–75mm)</li>
+          <li>5-inch racing & freestyle quads</li>
+          <li>7-inch long-range builds</li>
+          <li>Cinelifters with O3/Walksnail</li>
+          <li>Fixed-wing FPV & VTOL hybrids</li>
+        </ul>
+      </div>
+      <div class="medium-card">
+        <div class="mc-header"><span class="mc-icon">🌾</span><div><div class="mc-title">Agriculture</div><div class="mc-subtitle">Precision Spraying & Mapping</div></div></div>
+        <ul class="mc-list">
+          <li>Multi-rotor crop sprayers</li>
+          <li>Variable-rate application (VRA)</li>
+          <li>RTK GPS precision guidance</li>
+          <li>NDVI multispectral imaging</li>
+          <li>Terrain-following lidar</li>
+        </ul>
+      </div>
+      <div class="medium-card">
+        <div class="mc-header"><span class="mc-icon">🌊</span><div><div class="mc-title">Marine UAV</div><div class="mc-subtitle">Surface & Underwater</div></div></div>
+        <ul class="mc-list">
+          <li>Surface drones (USV) — survey</li>
+          <li>BlueROV2-style underwater ROV</li>
+          <li>Thrusters, tethers, waterproofing</li>
+          <li>Sonar & acoustic positioning</li>
+          <li>Autonomous AUV builds</li>
+        </ul>
+      </div>
+      <div class="medium-card">
+        <div class="mc-header"><span class="mc-icon">🤖</span><div><div class="mc-title">Ground & Tunnel</div><div class="mc-subtitle">Rovers & UGVs</div></div></div>
+        <ul class="mc-list">
+          <li>4WD / 6WD rovers with ROS2</li>
+          <li>Tracked rough-terrain platforms</li>
+          <li>GPS-denied tunnel drones</li>
+          <li>Lidar SLAM indoor mapping</li>
+          <li>Inspection payload builds</li>
+        </ul>
+      </div>
+      <div class="medium-card">
+        <div class="mc-header"><span class="mc-icon">🗺</span><div><div class="mc-title">Aerial Mapping</div><div class="mc-subtitle">3D Survey & Photogrammetry</div></div></div>
+        <ul class="mc-list">
+          <li>Orthomosaic GeoTIFF output</li>
+          <li>3D point cloud (LAS/LAZ)</li>
+          <li>DEM terrain modeling</li>
+          <li>Construction & mining surveys</li>
+          <li>Search & rescue thermal maps</li>
+        </ul>
+      </div>
+      <div class="medium-card">
+        <div class="mc-header"><span class="mc-icon">📦</span><div><div class="mc-title">Heavy-Lift & Delivery</div><div class="mc-subtitle">Professional UAV</div></div></div>
+        <ul class="mc-list">
+          <li>X8 coaxial octocopters</li>
+          <li>Lidar / thermal payloads</li>
+          <li>Last-mile delivery systems</li>
+          <li>ArduCopter / PX4 autopilot</li>
+          <li>Cube / Pixhawk FC builds</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PARTS & ANATOMY -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-v">🧩</div>
+      <h2>Parts & Anatomy</h2>
+    </div>
+    <p class="sec-desc">Every component — interactive 3D exploded views, wiring diagrams, and spec deep-dives for every drone type.</p>
+    <table class="parts-table">
+      <tr><th>Component</th><th>Coverage</th></tr>
+      <tr><td>Flight Controllers</td><td>F4, F7, H7 — pinout, firmware flashing, target selection, ArduPilot vs Betaflight</td></tr>
+      <tr><td>ESCs</td><td>BLHeli_S, BLHeli_32, AM32 — config, DSHOT telemetry, desync diagnosis</td></tr>
+      <tr><td>Motors</td><td>KV rating, stator sizing, efficiency curves, bearing replacement, rewind basics</td></tr>
+      <tr><td>Props & Thrust</td><td>Material, pitch, blade count, efficiency vs thrust, prop balancing</td></tr>
+      <tr><td>Frames</td><td>Carbon vs TPU vs aluminum, geometry (X, stretch-X, H), arm repair</td></tr>
+      <tr><td>Batteries</td><td>LiPo, Li-Ion, LiHV — C-rating, IR testing, storage voltage, cell recovery</td></tr>
+      <tr><td>FPV Systems</td><td>Analog vs digital (DJI O3, Walksnail, HDZero) — camera, VTX, antennas</td></tr>
+      <tr><td>Receivers & Links</td><td>ELRS 2.4/900MHz, Crossfire, FrSky, Spektrum — binding, telemetry</td></tr>
+      <tr><td>GPS & Compass</td><td>M8N, M9N, M10 — placement, interference zones, calibration sequences</td></tr>
+      <tr><td>Autopilot Sensors</td><td>Barometer, optical flow, lidar rangefinder, airspeed pitot tube</td></tr>
+      <tr><td>Agriculture Parts</td><td>Spray pumps, RTK GPS, gimbals, multispectral cameras, nozzles</td></tr>
+      <tr><td>Marine Parts</td><td>T200 thrusters, waterproofing, tethers, Bar30 depth sensors, DVL</td></tr>
+    </table>
+  </div>
+
+  <hr>
+
+  <!-- BUILD TRACK -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-o">🔧</div>
+      <h2>Build Track — Zero to Flying</h2>
+    </div>
+    <div class="build-steps">
+      <div class="build-step"><div class="bs-num">01</div><div class="bs-body"><h4>Tools & Workspace Setup</h4><p>Soldering station, multimeter, oscilloscope basics, prop balancer, motor test stand setup.</p></div></div>
+      <div class="build-step"><div class="bs-num">02</div><div class="bs-body"><h4>Frame Assembly</h4><p>Screw grades, thread lock, stack mounting, vibration isolation, motor arm geometry.</p></div></div>
+      <div class="build-step"><div class="bs-num">03</div><div class="bs-body"><h4>Wiring & Soldering</h4><p><code>XT30 / XT60</code> connectors, motor→ESC→FC wiring, capacitor sizing, video stack wiring.</p></div></div>
+      <div class="build-step"><div class="bs-num">04</div><div class="bs-body"><h4>Firmware Flashing & Configuration</h4><p>Betaflight Configurator, iNav for GPS builds, ArduPilot for heavy-lift. Full walkthrough with annotated screenshots.</p></div></div>
+      <div class="build-step"><div class="bs-num">05</div><div class="bs-body"><h4>Receiver Binding & Channel Mapping</h4><p>ELRS Lua script, CRSF, SBUS, channel mapping verification in Betaflight, switch assignment.</p></div></div>
+      <div class="build-step"><div class="bs-num">06</div><div class="bs-body"><h4>Pre-Flight & Maiden</h4><p>Prop-off bench test, motor direction verify, failsafe programming, hover protocol, post-flight motor temp check.</p></div></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 3D MODEL LIBRARY -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-v">🧊</div>
+      <h2>3D Model Library — Blender + Three.js</h2>
+    </div>
+    <div class="callout">
+      Every drone. Every part. <strong>Interactive, animated, explodable</strong> — viewable in-browser via Three.js, sourced from open Blender files (CC BY 4.0).
+    </div>
+    <div class="tree">
+      <span class="t-dir">models/</span><br>
+      <span class="t-mark">├── </span><span class="t-dir">blender/</span>  <span class="t-note">← .blend source files (CC BY 4.0)</span><br>
+      <span class="t-mark">│   ├── </span><span class="t-sub">aerial/</span>  <span class="t-note">whoop_65mm · freestyle_5in · vtol_hybrid · octocopter_x8</span><br>
+      <span class="t-mark">│   ├── </span><span class="t-sub">agriculture/</span>  <span class="t-note">sprayer_hex · rtk_mount · gimbal_3axis</span><br>
+      <span class="t-mark">│   ├── </span><span class="t-sub">marine/</span>  <span class="t-note">rov_bluerov2 · usv_surface</span><br>
+      <span class="t-mark">│   ├── </span><span class="t-sub">ground/</span>  <span class="t-note">rover_4wd · tracked_ugv</span><br>
+      <span class="t-mark">│   └── </span><span class="t-sub">components/</span>  <span class="t-note">motor_2306 · esc_40A · lipo_6s · fc_stack</span><br>
+      <span class="t-mark">├── </span><span class="t-dir">threejs/</span><br>
+      <span class="t-mark">│   ├── </span><span class="t-sub">viewer/</span>  <span class="t-note">← interactive browser viewer app</span><br>
+      <span class="t-mark">│   └── </span><span class="t-sub">exports/</span>  <span class="t-note">← .glb / .gltf web-optimized</span><br>
+      <span class="t-mark">└── </span><span class="t-dir">animations/</span><br>
+      <span class="t-mark">    ├── </span><span class="t-file">assembly/</span>  <span class="t-note">step-by-step build sequences</span><br>
+      <span class="t-mark">    └── </span><span class="t-file">exploded/</span>  <span class="t-note">interactive part-isolation views</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:12px">
+      <div style="background:var(--surf);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:12px;color:var(--dim)"><span style="color:var(--violet);font-weight:600">Exploded View</span><br>Click any part to isolate + inspect</div>
+      <div style="background:var(--surf);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:12px;color:var(--dim)"><span style="color:var(--cyan);font-weight:600">Assembly Animation</span><br>Watch the drone build itself</div>
+      <div style="background:var(--surf);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:12px;color:var(--dim)"><span style="color:var(--green);font-weight:600">Cross-Section</span><br>Slice through motors & batteries</div>
+      <div style="background:var(--surf);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:12px;color:var(--dim)"><span style="color:var(--orange);font-weight:600">AR Mode</span><br>WebXR — view in real space</div>
+      <div style="background:var(--surf);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:12px;color:var(--dim)"><span style="color:var(--rose);font-weight:600">Part Highlights</span><br>Hover for spec + buy link</div>
+      <div style="background:var(--surf);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:12px;color:var(--dim)"><span style="color:var(--yellow);font-weight:600">Wiring Overlay</span><br>3D-space callout diagrams</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- CONTROLLER SETUP -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-c">📡</div>
+      <h2>Controller Setup & Position Modes</h2>
+    </div>
+    <table class="mode-table" style="margin-bottom:16px">
+      <tr><th>Mode</th><th>Stabilization</th><th>Position Hold</th><th>Altitude</th><th>Best For</th></tr>
+      <tr><td>Acro</td><td class="no">Rate only</td><td class="no">None</td><td class="no">None</td><td style="color:var(--dim)">Racing, freestyle</td></tr>
+      <tr><td>Angle</td><td class="yes">Self-level</td><td class="no">None</td><td class="no">None</td><td style="color:var(--dim)">Beginners</td></tr>
+      <tr><td>Horizon</td><td class="yes">Self-level + flips</td><td class="no">None</td><td class="no">None</td><td style="color:var(--dim)">Intermediate</td></tr>
+      <tr><td>AltHold</td><td class="yes">Self-level</td><td class="no">None</td><td class="yes">Baro hold</td><td style="color:var(--dim)">Stable hover practice</td></tr>
+      <tr><td>PosHold</td><td class="yes">Self-level</td><td class="yes">GPS</td><td class="yes">GPS+Baro</td><td style="color:var(--dim)">Photography, agriculture</td></tr>
+      <tr><td>Auto/Mission</td><td class="yes">Full</td><td class="yes">Waypoint</td><td class="yes">Terrain</td><td style="color:var(--dim)">Mapping, delivery, survey</td></tr>
+      <tr><td>RTL</td><td class="yes">Full</td><td class="yes">Auto-return</td><td class="yes">Auto-climb</td><td style="color:var(--dim)">Failsafe emergency</td></tr>
+    </table>
+  </div>
+
+  <hr>
+
+  <!-- METRICS & TELEMETRY -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-y">📐</div>
+      <h2>Metrics & Telemetry</h2>
+    </div>
+    <table class="metric-table">
+      <tr><th>Metric</th><th>What It Reveals</th><th>Where to Read</th></tr>
+      <tr><td>Motor temps</td><td>Thermal stress, PID efficiency, prop quality</td><td>Hand-check + telemetry</td></tr>
+      <tr><td>Throttle %</td><td>Power headroom, battery sizing adequacy</td><td>Betaflight OSD, Blackbox</td></tr>
+      <tr><td>Gyro noise floor</td><td>Mechanical vibration, filter effectiveness</td><td>Blackbox Explorer</td></tr>
+      <tr><td>PID error</td><td>Tune quality — P oscillation, I windup, D delay</td><td>Blackbox PID debug mode</td></tr>
+      <tr><td>Battery IR</td><td>Cell health, age, charge rate safety</td><td>Charger, battery analyzer</td></tr>
+      <tr><td>ELRS LQ / RSSI</td><td>Link quality — signal margin safety</td><td>OSD, TX telemetry screen</td></tr>
+      <tr><td>GPS HDOP</td><td>Positional fix quality for autonomous modes</td><td>OSD, Mission Planner</td></tr>
+      <tr><td>VBAT sag</td><td>Battery health under load, C-rating adequacy</td><td>Blackbox, OSD alert</td></tr>
+    </table>
+  </div>
+
+  <hr>
+
+  <!-- VENDORS -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-g">🛒</div>
+      <h2>Parts Sourcing — Global Vendor Ecosystem</h2>
+    </div>
+    <div class="vendor-grid">
+      <div class="vendor-card">
+        <h4>Manufacturers</h4>
+        <ul>
+          <li>T-Motor — motors, ESCs</li>
+          <li>BETAFPV — whoops, stacks</li>
+          <li>iFlight — frames, motors</li>
+          <li>Holybro — FC, GPS, power</li>
+          <li>Matek — FC, OSD, GPS</li>
+          <li>Radiomaster — TX, ELRS</li>
+        </ul>
+      </div>
+      <div class="vendor-card">
+        <h4>Retailers</h4>
+        <ul>
+          <li>GetFPV (US)</li>
+          <li>RaceDayQuads (US)</li>
+          <li>Unmanned Tech (UK)</li>
+          <li>n-factory.de (EU)</li>
+          <li>Banggood (Global)</li>
+          <li>AliExpress + guide</li>
+        </ul>
+      </div>
+      <div class="vendor-card">
+        <h4>Agriculture / Pro</h4>
+        <ul>
+          <li>DJI Agriculture</li>
+          <li>Emlid — RTK GPS</li>
+          <li>Hex — Cube FC</li>
+          <li>Tattu / Grepow — cells</li>
+          <li>Blue Robotics — ROV</li>
+          <li>MicaSense — cameras</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ROADMAP -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-o">🛣</div>
+      <h2>Roadmap</h2>
+    </div>
+    <div class="roadmap">
+      <div class="rm-item"><div class="rm-check"></div><span><strong>Web platform launch</strong> — hosted interactive curriculum</span></div>
+      <div class="rm-item"><div class="rm-check"></div><span><strong>Three.js model viewer v1</strong> — first 20 models live with exploded views</span></div>
+      <div class="rm-item"><div class="rm-check"></div><span><strong>Parts search engine</strong> — cross-vendor search with price history tracking</span></div>
+      <div class="rm-item"><div class="rm-check"></div><span><strong>Certification track</strong> — DGCA / FAA Part 107 structured prep pathway</span></div>
+      <div class="rm-item"><div class="rm-check"></div><span><strong>Mobile app</strong> — offline lessons + WebXR AR model viewer</span></div>
+      <div class="rm-item"><div class="rm-check"></div><span><strong>AI troubleshooter</strong> — symptom → diagnosis → fix from community data</span></div>
+      <div class="rm-item"><div class="rm-check"></div><span><strong>Live GCS in-browser</strong> — mission planning with SITL integration</span></div>
+      <div class="rm-item"><div class="rm-check"></div><span><strong>Multi-language</strong> — Hindi, Spanish, Portuguese, Japanese, Arabic</span></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- SAFETY -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-icon si-r">⚠️</div>
+      <h2>Safety & Legal</h2>
+    </div>
+    <div class="warning">
+      <p><strong>All content is for educational use only.</strong> Never fly without understanding your local airspace regulations. What works in a simulator may require different real-world safety procedures.</p>
+      <div class="warn-grid">
+        <div class="warn-item">🇮🇳 India — DGCA RPA + UAS Rules 2021</div>
+        <div class="warn-item">🇺🇸 USA — FAA Part 107 / FRIA</div>
+        <div class="warn-item">🇪🇺 EU — EASA Open Category A1/A2/A3</div>
+        <div class="warn-item">🇬🇧 UK — CAA Flyer ID + Operator ID</div>
+        <div class="warn-item">Always configure failsafe before maiden</div>
+        <div class="warn-item">Check motor temps after every new tune</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>OpenFPV_Pilot · MIT License · 3D models CC BY 4.0</p>
+    <p style="margin-top:10px;font-size:13px;font-family:'Nunito',sans-serif;color:var(--muted)">
+      <em>Built by pilots. Maintained by the community. Open forever.</em><br>
+      <span style="font-size:12px">Zero to pilot. No gatekeeping. No paywalls. Just flight.</span>
+    </p>
+  </div>
+
+</div>
